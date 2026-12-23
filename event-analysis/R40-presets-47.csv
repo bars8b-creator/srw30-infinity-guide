@@ -1,0 +1,48 @@
+﻿번호,분류,프리셋 후보,미션 수,출현 횟수,예상 결과,편집 입력,명령 순서,첫 사례,근거
+1,장면,장소 소개,416,1034,배경을 불러와 장소 창을 열고 화면을 밝히며 음악을 요청한다.,배경·장소명·전환 시간·곡,Inst_BG_Load → Inst_BG_Draw → Inst_BG_PlaceWindowDraw → Cmd_BI → Cmd_BGM_Play,m0_01_0101a / sdemo #3 L313,추정 포함
+2,장면,장소명에서 대사로,265,649,장소명 표시를 마친 뒤 다음 표시 행으로 넘어간다.,장소명·첫 대사,Cmd_SetupForBGNameDraw → 표시 행(WPos) → Cmd_TeardownForBGNameDraw → 표시 행(WPos),m0_01_0101a / sdemo #3 L318,추정 포함
+3,장면,대화 장면 전환,113,252,대사 뒤 암전하고 얼굴을 지운 뒤 다음 배경을 준비한다.,대사·얼굴 위치·배경,표시 행(WPos) → Cmd_BO → Cmd_Clear_Face_ThePos → Inst_BG_Load,m0_01_0101a / sdemo #3 L1528,추정 포함
+4,장면,화자 교대,121,291,표시 행 사이에 지정한 얼굴을 지운다.,앞뒤 대사·지울 자리,표시 행(WPos) → Cmd_Clear_Face_ThePos → 표시 행(WPos),m0_01_0201a / sdemo #18 L990,추정 포함
+5,장면,대화 중 효과음,159,456,표시 행 사이에 효과음을 넣는다.,앞뒤 대사·효과음,표시 행(WPos) → Cmd_SE_Play → 표시 행(WPos),m0_01_0101a / sdemo #3 L1507,추정 포함
+6,장면,대화 중 음악 전환,40,51,표시 행 사이에 배경음악을 바꾼다.,앞뒤 대사·곡,표시 행(WPos) → Cmd_BGM_Play → 표시 행(WPos),m0_01_0201a / sdemo #18 L1111,추정 포함
+7,장면,대화 중 섬광,2,2,두 표시 행 사이에 섬광을 넣는다.,대사·섬광,표시 행(WPos) → Cmd_Flash → 표시 행(WPos),m0_01_0621a / sdemo #113 L2015,추정 포함
+8,대사,주인공별 대사 삽입,107,189,공통 대사 사이에서 엣지와 아즈가 각자 다른 대사를 한다.,공통 앞뒤·주인공별 본문,SC_MESS_B → SC_MESS_HERO_BRANCH_B → SC_MESS_B,m0_01_0101a / stage #2 L1306,정적 분석
+9,대사,대화 분위기 전환,76,105,두 대사 묶음 사이에서 음악 변경을 요청한다.,앞뒤 대사·곡,SC_MESS_B → SC_SOUND_BGM_REQ → SC_MESS_B,m0_01_0301a / stage #42 L694,정적 분석
+10,대사,대화 뒤 시선 이동,144,254,대화가 끝나면 카메라를 옮기고 잠시 멈춘다.,대사·위치·시간,SC_MESS_B → SC_GMMAP_SCROLL_B → SC_WAIT_B,m0_01_0101a / stage #2 L648,정적 분석
+11,대사,장소를 비춘 뒤 대화,63,91,카메라 이동 뒤 잠시 기다렸다 대사를 재생한다.,위치·시간·대사,SC_GMMAP_SCROLL_B → SC_WAIT_B → SC_MESS_B,m0_01_0201a / stage #17 L1096,정적 분석
+12,대사,대화 뒤 화면 전환,179,184,대사가 끝난 뒤 페이드를 시작하고 완료를 기다린다.,대사·전환 방식·시간,SC_MESS_B → SC_FADE_START → SC_FADE_WAIT_B,m0_01_0102a / stage #7 L1144,정적 분석
+13,출격,지정 아군 출격,99,112,이벤트 출격 명단을 확인하고 출격 준비 뒤 아군 편성표를 호출한다.,명단·편성·출격 방식,SC_EVENT_SORTIE_CONFIRM → SC_GO_READY_B → SC_PLAYER_SCRAMBLE2,m0_01_0102a / stage #7 L612,정적 분석
+14,출격,자유 출격 준비,97,98,출격 준비에 이어 모함과 일반 유닛을 차례로 선택한다.,선택표·제한 수,SC_GO_READY_B → SC_SELECT_SHIP_SORTIE_B → SC_SELECT_UNIT_SORTIE_B,m0_01_0701a / stage #122 L540,정적 분석
+15,출격,고정·선택 출격 병행,57,57,아군 편성표 호출 후 모함과 유닛 선택을 진행한다.,고정 편성·선택표,SC_PLAYER_SCRAMBLE2 → SC_SELECT_SHIP_SORTIE_B → SC_SELECT_UNIT_SORTIE_B,m0_01_0301b / stage #47 L862,정적 분석
+16,출격,출격 뒤 목표 안내,64,64,유닛 선택을 마치고 대사와 작전 목적을 표시한다.,대사·목표 단계,SC_SELECT_UNIT_SORTIE_B → SC_MESS_B → SC_OPERATION_START_B,m0_01_0722a / stage #132 L760,정적 분석
+17,출격,작전 개시,103,115,대사 뒤 작전 목적을 표시하고 전장 음악을 요청한다.,대사·목표 단계·곡,SC_MESS_B → SC_OPERATION_START_B → SC_SOUND_MAP_BGM_REQ,m0_01_0201a / stage #17 L597,정적 분석
+18,등장,음악과 아군 합류,20,21,음악 요청 뒤 아군을 등록하고 아군 편성표를 호출한다.,곡·등록표·편성표,SC_SOUND_BGM_REQ → SC_PLAYER_ENTRY → SC_PLAYER_SCRAMBLE2,m0_01_0601b / stage #72 L559,정적 분석
+19,등장,아군 등장 후 대기,25,27,아군 등록과 출격 호출 뒤 시간을 둔다.,등록표·편성표·시간,SC_PLAYER_ENTRY → SC_PLAYER_SCRAMBLE2 → SC_WAIT_B,m0_01_0202a / stage #22 L1164,정적 분석
+20,등장,대사 사이 아군 등장,2,2,앞 대사 후 아군 편성을 출현시키고 다음 대사를 재생한다.,앞뒤 대사·아군 편성,SC_MESS_B → SC_PLAYER_SCRAMBLE2 → SC_MESS_B,m0_01_0401a / stage #52 L968,정적 분석
+21,등장,대화 뒤 적 등장,156,220,대화 뒤 음악을 바꾸고 적 편성표를 호출한다.,대사·곡·적 편성,SC_MESS_B → SC_SOUND_BGM_REQ → SC_ENEMY_SCRAMBLE_MODE2,m0_01_0201a / stage #17 L1352,정적 분석
+22,등장,적 부대 연속 등장,168,217,음악 요청에 이어 적 편성표를 두 번 호출한다.,곡·두 편성,SC_SOUND_BGM_REQ → SC_ENEMY_SCRAMBLE_MODE2 → SC_ENEMY_SCRAMBLE_MODE2,m0_01_0101a / stage #2 L633,정적 분석
+23,등장,적 등장 뒤 반응,95,132,적 출현 후 잠시 기다리고 대사를 재생한다.,편성·시간·대사,SC_ENEMY_SCRAMBLE_MODE2 → SC_WAIT_B → SC_MESS_B,m0_01_0101a / stage #2 L986,정적 분석
+24,등장,대사 사이 적 등장,31,34,두 대사 묶음 사이에 적 편성을 출현시킨다.,앞뒤 대사·적 편성,SC_MESS_B → SC_ENEMY_SCRAMBLE_MODE2 → SC_MESS_B,m0_01_0201a / stage #17 L947,정적 분석
+25,등장,적 배치 후 전장 공개,96,96,적을 배치하고 전장을 밝힌 뒤 전환 완료를 기다린다.,편성·전환,SC_ENEMY_SCRAMBLE_MODE2 → SC_GMMAP_FADE_IN_B → SC_FADE_WAIT_B,m0_01_0211a / stage #37 L518,정적 분석
+26,이동,대화 뒤 이동·방향 설정,72,117,대사 뒤 기체를 이동시키고 방향을 설정한다.,대사·대상·위치·방향,SC_MESS_B → SC_TAG_MOVE_B → SC_TAG_DIRECTION_B,m0_01_0201a / stage #17 L1102,정적 분석
+27,이동,이동 전후 대화,45,58,대사 중간에 기체를 이동시킨다.,대사·대상·위치,SC_MESS_B → SC_TAG_MOVE_B → SC_MESS_B,m0_01_0201a / stage #17 L1453,정적 분석
+28,이동,부대 이동·정렬,50,77,그룹 이동과 완료 대기 뒤 방향을 설정한다.,그룹·경로·방향,SC_TAGLIST_MOVE_N2 → SC_TAGLIST_WAIT_B → SC_TAGLIST_DIRECTION,m0_01_0211a / stage #37 L1268,정적 분석
+29,이동,대상 이동 완료 대기,62,309,대상 이동을 시작한 뒤 이동 대기 명령을 실행한다.,대상·경로·대기 대상,SC_TAGCTRL_MOVE_N → SC_TAGCTRL_WAIT_B,m0_01_0101a / stage #2 L724,정적 분석
+30,이동,퇴장 전후 대화,60,109,두 대사 사이에 지정 대상을 전장에서 제거한다.,대사·대상·퇴장 방식,SC_MESS_B → SC_TAG_ESCAPE_B → SC_MESS_B,m0_01_0103a / stage #12 L1136,정적 분석
+31,이동,퇴장 뒤 반응,49,96,대상이 퇴장한 뒤 시간을 두고 대사를 재생한다.,대상·시간·대사,SC_TAG_ESCAPE_B → SC_WAIT_B → SC_MESS_B,m0_01_0101a / stage #2 L1595,정적 분석
+32,효과,진동을 동반한 다중 효과,95,182,화면을 흔들며 여러 위치에 효과를 재생하고 진동 종료를 기다린다.,진동·효과·위치 목록,SC_EARTHQUAKE_START → SC_ANIME_MAPEFF_MULTI_B → SC_EARTHQUAKE_STOP → SC_EARTHQUAKE_WAIT_B,m0_01_0201a / stage #17 L815,정적 분석
+33,효과,연속 위치 효과,43,240,두 위치 효과를 시간차로 시작한다.,효과·위치·간격,SC_ANIME_MAPEFF_N → SC_WAIT_B → SC_ANIME_MAPEFF_N,m0_01_0203a / stage #27 L793,정적 분석
+34,효과,대화 사이 지도 효과,33,45,두 대사 묶음 사이에 지도 효과를 재생한다.,대사·효과·좌표,SC_MESS_B → SC_ANIME_MAPEFF_B → SC_MESS_B,m0_01_0211a / stage #37 L946,정적 분석
+35,효과,효과음과 흐림,15,20,효과음을 불러와 재생하고 흐림을 시작한 뒤 소리 종료를 기다린다.,소리·흐림,SC_SOUND_SE_LOAD_B → SC_SOUND_SE_PLAY_N → SC_BLUR_START → SC_SOUND_SE_WAIT_B,m3_19_0121a / stage #1612 L1490,정적 분석
+36,효과,정신기 연출과 반영,3,5,대사 뒤 정신기 효과를 보여주고 상태 반영을 요청한다.,대사·대상·정신기,SC_MESS_B → SC_UNIT_SP_EFFECT_B → SC_UNIT_SP_REFLECT,m0_06_0602a / stage #411 L4208,정적 분석
+37,전투,접근 후 이벤트 전투,4,6,대사와 기체 이동에 이어 지정 전투를 실행한다.,대사·이동·전투표,SC_MESS_B → SC_TAG_MOVE_B → SC_EVENT_BATTLE_B,m0_01_1011a / stage #157 L1253,정적 분석
+38,전투,전투 뒤 지도 연출,4,4,이벤트 전투 뒤 지도 효과를 재생하고 대사를 출력한다.,전투표·효과·대사,SC_EVENT_BATTLE_B → SC_ANIME_MAPEFF_B → SC_MESS_B,m0_01_0501b / stage #62 L1293,정적 분석
+39,전투,전투 뒤 시점 전환,4,4,이벤트 전투 후 카메라를 옮기고 잠시 멈춘다.,전투표·위치·시간,SC_EVENT_BATTLE_B → SC_GMMAP_SCROLL_B → SC_WAIT_B,m0_01_1001a / stage #152 L1019,정적 분석
+40,진행,상태 변경 후 예약,5,5,지역 플래그와 대상 상태를 설정한 뒤 이벤트를 예약한다.,플래그·대상·이벤트,SC_LFLAG_SET → SC_TAGCTRL_FLAG_SET → SC_EVENT_SET_START,m0_01_0801a / stage #142 L338,정적 분석
+41,진행,기체 변경 후 예약,5,6,기체 상태와 지역 플래그를 설정한 뒤 이벤트를 예약한다.,기체·플래그·이벤트,SC_UNIT_FLAG_SET → SC_LFLAG_SET → SC_EVENT_SET_START,m0_01_0601b / stage #72 L297,정적 분석
+42,종료,데모 뒤 정산,59,59,데모를 호출하고 정산 뒤 스테이지 종료 처리를 요청한다.,데모·정산·다음 화면,SC_SDEMO_B → SC_PAYMENT_B → SC_PROCESS_STAGE_CLEAR,m0_01_0401a / stage #52 L64,정적 분석
+43,종료,보상과 정산,40,40,보상을 지급하고 정산 후 스테이지 종료를 요청한다.,보상표·정산·다음 화면,SC_GIFT_EXEC_B → SC_PAYMENT_B → SC_PROCESS_STAGE_CLEAR,m0_01_0102a / stage #7 L81,정적 분석
+44,종료,데모 뒤 보상·서포터,14,14,데모 뒤 보상 지급과 서포터 등록을 요청한다.,데모·보상표·서포터,SC_SDEMO_B → SC_GIFT_EXEC_B → SC_SUPPCMD_REGISTER,m0_01_0102a / stage #7 L66,정적 분석
+45,종료,서포터 합류와 정산,12,12,서포터 등록 뒤 정산하고 스테이지 종료를 요청한다.,서포터·정산·다음 화면,SC_SUPPCMD_REGISTER → SC_PAYMENT_B → SC_PROCESS_STAGE_CLEAR,m0_01_0203a / stage #27 L78,정적 분석
+46,종료,보상 수령 대화,15,25,두 대사 사이에 입수표를 실행한다.,대사·보상표,SC_MESS_B → SC_GIFT_EXEC_B → SC_MESS_B,m0_07_0402a / stage #496 L560,정적 분석
+47,종료,대화 뒤 종료 처리,177,177,대사와 페이드 완료 뒤 GAME_CLEAR 처리를 호출한다. STAGE_CLEAR와 구분한다.,대사·전환·종료 인수,SC_MESS_B → SC_FADE_START → SC_FADE_WAIT_B → SC_PROCESS_GAME_CLEAR,m0_01_0102a / stage #7 L1144,정적 분석
